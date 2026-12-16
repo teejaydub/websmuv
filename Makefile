@@ -1,4 +1,4 @@
-.MAKEFLAGS += --no-print-directory
+MAKEFLAGS += --no-print-directory
 
 pwd := $(shell pwd)
 projectPath := $(shell dirname $(pwd))
