@@ -1,6 +1,9 @@
 ssh:
 	@$(MAKE) --no-print-directory -C websmuv ssh
 
+add-ssh-host:
+	@$(MAKE) --no-print-directory -C websmuv add-ssh-host
+
 https-start:
 	@$(MAKE) --no-print-directory -C websmuv https-start
 

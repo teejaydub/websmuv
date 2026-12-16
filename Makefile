@@ -50,6 +50,16 @@ ssh:
 	-ssh -t ubuntu@$(hostname) -i $(configDir)/server.pem "cd $(project); exec bash --login"
 	@toilet -f smblock -F border $(shell hostname)
 
+# Optionally, allow typing "ssh" followed by the hostname to open a console.
+# This also allows other programs like rsync to "just work".
+add-ssh-host:
+	@echo "Host $(hostname)" >> ~/.ssh/config
+	@echo "    HostName $(hostname)" >> ~/.ssh/config
+	@echo "    User ubuntu" >> ~/.ssh/config
+	@echo "    IdentityFile $(configDir)/server.pem" >> ~/.ssh/config
+	@echo "    IdentitiesOnly yes" >> ~/.ssh/config
+	nano ~/.ssh/config
+
 instanceID := $(shell tomlq .AWS.instanceID $(deployFile) -r)
 vm-start:
 	@aws ec2 start-instances --instance-ids $(instanceID) --query "StartingInstances[*].CurrentState.Name" --output text
