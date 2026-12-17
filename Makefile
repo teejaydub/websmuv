@@ -145,6 +145,11 @@ vm-reboot:
 	@echo "Rebooting; it's normal to see a notice that the connection was dropped."
 	ssh -i $(configDir)/server.pem ubuntu@$(hostname) sudo reboot now
 
+vm-reboot-and-wait:
+	$(MAKE) vm-reboot
+	$(MAKE) vm-wait-stopped
+	$(MAKE) vm-wait-started
+
 # Changes the instance's type to what's specified in deploy.toml in AWS.instanceType.
 # Needs to stop and reboot it, so maintenance mode is irrelevant.
 vm-resize: vm-stop vm-wait-stopped

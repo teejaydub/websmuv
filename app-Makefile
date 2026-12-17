@@ -75,6 +75,9 @@ vm-patch:
 vm-reboot:
 	@$(MAKE) --no-print-directory -C websmuv vm-reboot
 
+vm-reboot-and-wait:
+	@$(MAKE) --no-print-directory -C websmuv vm-reboot-and-wait
+
 vm-resize:
 	@$(MAKE) --no-print-directory -C websmuv vm-resize
 
