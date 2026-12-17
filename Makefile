@@ -177,7 +177,7 @@ vm-rename:
 # Make these targets on the server.
 # OK to run again - won't cause harm to existing configuration.
 
-install: depends config https-install certs-install jail-install https-restart set-hostname diskalert-install
+install: depends config https-install certs-install jail-install https-restart set-hostname diskalert-install upgrades-install
 
 confirm:
 	@echo -n "Are you sure? [y/N] " && read ans && [ "$${ans}" = "y" -o "$${ans}" = "Y" ]
@@ -200,6 +200,17 @@ ifneq ("$(hostname)", "$(shell hostname)")
 endif
 endif
 
+
+###########################################################################
+# Automated updates
+
+# Turn on unattended upgrades for security patches, including automatic reboots.
+# Also change the reboot time from 2:00 UTC to 6:30 am EST = 11:30 UTC.
+upgrades-install:
+	sed -i "s|^/*\s*\(Unattended-Upgrade::Automatic-Reboot\s*\).*\(\S*\)|\1\"true\";|" /etc/apt/apt.conf.d/50unattended-upgrades
+	sed -i "s|^/*\s*\(Unattended-Upgrade::Automatic-Reboot-Time\s*\).*\(\S*\)|\1\"11:30\";|" /etc/apt/apt.conf.d/50unattended-upgrades
+	cat websmuv/conf/upgrade-timer-override.conf | sudo systemctl edit apt-daily.timer --stdin
+	cat websmuv/conf/upgrade-timer-override.conf | sudo systemctl edit apt-daily-upgrade.timer --stdin
 
 ###########################################################################
 # Web server tool
